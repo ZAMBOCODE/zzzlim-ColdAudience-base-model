@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
@@ -17,7 +17,8 @@
               cream: '#FAF7F5',
               divider: '#E8E0DE',
               dark: '#1A1A1A',
-              muted: '#666666'
+              muted: '#666666',
+              'warm-gray': '#F5F0ED',
             },
             fontFamily: {
               serif: ['Fraunces', 'serif'],
@@ -37,13 +38,42 @@
         background: #851330;
         color: #FAF7F5;
       }
-      /* Hide scrollbar for clean UI in some browsers but keep functionality */
-      .no-scrollbar::-webkit-scrollbar {
-        display: none;
+
+      /* Animated gradient orbs */
+      @keyframes float-slow {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -20px) scale(1.05); }
+        66% { transform: translate(-20px, 15px) scale(0.95); }
       }
-      .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+      @keyframes float-slower {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(-25px, 25px) scale(1.08); }
+        66% { transform: translate(15px, -30px) scale(0.92); }
+      }
+      .float-slow { animation: float-slow 12s ease-in-out infinite; }
+      .float-slower { animation: float-slower 16s ease-in-out infinite; }
+
+      /* Horizontal scroll line */
+      @keyframes expand-line {
+        from { width: 0; }
+        to { width: 100%; }
+      }
+
+      /* Subtle grain texture overlay */
+      .grain::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Scroll progress bar */
+      #scroll-progress {
+        transform-origin: left;
+        transition: transform 0.1s linear;
       }
     </style>
   <script type="importmap">
@@ -60,5 +90,6 @@
 </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>

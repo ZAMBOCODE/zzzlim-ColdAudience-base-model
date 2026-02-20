@@ -1,32 +1,66 @@
 import React from 'react';
-import { FadeIn } from './ui/FadeIn';
+import { motion } from 'framer-motion';
+import { FadeIn, AnimatedDivider, ParallaxWrapper } from './ui/FadeIn';
 
 export const Education: React.FC = () => {
   return (
-    <section className="py-24 px-6 border-t border-divider bg-cream">
-      <div className="container mx-auto max-w-4xl text-center">
+    <section className="py-24 md:py-32 px-6 bg-cream relative overflow-hidden">
+      {/* Decorative side elements */}
+      <ParallaxWrapper speed={0.15} className="absolute top-20 -left-20 w-40 h-40 border border-burgundy/5 rounded-full pointer-events-none" />
+      <ParallaxWrapper speed={-0.1} className="absolute bottom-20 -right-16 w-56 h-56 border border-burgundy/5 rounded-full pointer-events-none" />
+
+      <div className="container mx-auto max-w-3xl relative z-10">
         <FadeIn>
-          <span className="text-burgundy uppercase tracking-widest text-xs font-semibold mb-6 block">Die Wissenschaft</span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-dark leading-tight mb-8">
-            Dein Körper arbeitet, <br/> während du ruhst.
+          <span className="text-burgundy uppercase tracking-[0.25em] text-[11px] font-semibold mb-6 block text-center">
+            Die Wissenschaft
+          </span>
+        </FadeIn>
+
+        <FadeIn delay={0.1}>
+          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-dark leading-tight mb-12 text-center">
+            Was im Schlaf <span className="italic text-burgundy">wirklich</span> passiert
           </h2>
         </FadeIn>
 
-        <FadeIn delay={0.2}>
-          <div className="font-sans text-lg md:text-xl text-muted space-y-8 leading-relaxed text-justify md:text-center max-w-2xl mx-auto">
-            <p>
-              In der Nacht schaltet der Körper vom Leistungs- in den Reparaturmodus. 
-              Zellteilung, Hormonregulierung und der Abtransport von Stoffwechselendprodukten 
-              laufen auf Hochtouren.
+        <div className="space-y-10">
+          <FadeIn delay={0.2}>
+            <p className="font-sans text-lg md:text-xl text-muted leading-relaxed text-center">
+              Schlaf ist keine passive Pause. Während der Nacht laufen im Körper
+              zahlreiche Prozesse ab, die für Regeneration und Erholung
+              entscheidend sind.
             </p>
-            <div className="h-px w-16 bg-divider mx-auto"></div>
-            <p>
-              <strong className="text-dark font-medium">zZzlim®</strong> ist nicht einfach ein Schlafmittel. 
-              Es ist ein Begleiter deiner Abendroutine, entwickelt, um diese natürlichen Prozesse 
-              sanft zu unterstützen – ohne Gewöhnungseffekt, sondern als Nährstoff für dein System.
+          </FadeIn>
+
+          <AnimatedDivider className="max-w-[120px] mx-auto" />
+
+          <FadeIn delay={0.3}>
+            <p className="font-sans text-lg md:text-xl text-muted leading-relaxed text-center">
+              Das Nervensystem fährt Schritt für Schritt herunter und wechselt
+              vom Aktivitäts- in den Ruhemodus. Gleichzeitig verarbeitet das
+              Gehirn Eindrücke des Tages und unterstützt die mentale Erholung.
             </p>
-          </div>
-        </FadeIn>
+          </FadeIn>
+
+          <FadeIn delay={0.4}>
+            <p className="font-sans text-lg md:text-xl text-muted leading-relaxed text-center">
+              Auch hormonelle Prozesse folgen einem natürlichen Rhythmus. In der
+              Nacht stellt der Körper wichtige Signale um, die eng mit
+              Regeneration und Energiehaushalt verbunden sind.
+            </p>
+          </FadeIn>
+
+          <AnimatedDivider className="max-w-[120px] mx-auto" />
+
+          <FadeIn delay={0.5}>
+            <motion.p
+              className="font-serif text-xl md:text-2xl text-dark leading-relaxed text-center italic"
+            >
+              Viele dieser Abläufe beginnen jedoch nicht erst im Bett.
+              Sie starten bereits Stunden davor – mit den Signalen,
+              die wir unserem Körper am Abend senden.
+            </motion.p>
+          </FadeIn>
+        </div>
       </div>
     </section>
   );
